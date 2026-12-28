@@ -1,5 +1,9 @@
 # AI Brief Kit · Конструктор брифа
 
+**[Try the dealership price test](https://knyazewictor-dev.github.io/ai-brief-kit/demo/?utm_source=github#en)** · **[Куда делись 400 000 ₽? Пройти тест](https://knyazewictor-dev.github.io/ai-brief-kit/demo/?utm_source=github)**
+
+[![Interactive dealership assistant test](demo/en.png)](https://knyazewictor-dev.github.io/ai-brief-kit/demo/?utm_source=github#en)
+
 [Open Brief Kit in English](https://knyazewictor-dev.github.io/ai-brief-kit/#en) · [Открыть на русском](https://knyazewictor-dev.github.io/ai-brief-kit/)
 
 A dealer asks for an AI assistant. Can it promise a reservation? What if the car sold five minutes ago? Set the rules before the first demo.

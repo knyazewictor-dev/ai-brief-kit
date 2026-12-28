@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Проверьте, как ИИ объясняет условную цену автомобиля. Три решения, две стороны сделки и чек-лист для запуска.">
+<title>Brief Kit / Проверка цены</title>
+<style>
+:root{--ink:#0d0d0d;--blue:#1a2fd6;--paper:#f3efe6;--rule:#0d0d0d38;--mono:Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Arial,Helvetica,sans-serif}
+button,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+button{border:none;background:none;border-radius:0;padding:0;text-align:left}
+a{text-underline-offset:4px}a:hover{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+h1,h2,p,ul{margin:0}
+main,header,footer{width:min(92%,1330px);margin:auto}
+header,footer,.group,.row,.logo,.nav,.eyebrow,.ctas,.stamp{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid}
+.logo{gap:9px;font-weight:750;font-size:23px;letter-spacing:-.06em;text-decoration:none}
+.nav{gap:20px}
+.nav button{font:14px var(--mono);padding:10px 12px;min-height:40px}
+.nav .group{border:1px solid}
+.nav [aria-pressed=true]{color:white;background:var(--ink)}
+.eyebrow,.small,.stamp,footer{font:12px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.045em}
+.eyebrow{gap:9px}
+.eyebrow:before{content:'';display:block;width:8px;height:8px;background:var(--blue)}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;align-items:end;padding:38px 0 34px}
+h1{font-size:clamp(46px,6.1vw,90px);line-height:.96;letter-spacing:-.073em;text-wrap:balance}
+h1 span{display:block;color:var(--blue)}
+.hero p{font-size:clamp(18px,1.45vw,22px);max-width:38em;letter-spacing:-.025em}
+.hero .small{display:block;opacity:.72;margin-top:12px}
+.deal{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.side{padding:clamp(22px,2.4vw,36px);min-width:0}
+.seller{background:white}
+.buyer{background:var(--blue);color:white}
+.side .row{border-bottom:1px solid var(--rule);padding-bottom:14px;gap:10px;margin-bottom:17px}
+.buyer .row{border-color:#ffffff73}
+.side .row svg{flex:none}
+.price{font-size:clamp(38px,4.4vw,68px);line-height:1.1;letter-spacing:-.06em;font-weight:700;font-variant-numeric:tabular-nums}
+.terms{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 18px}
+.terms span{border:1px solid var(--rule);padding:4px 9px;font-size:14px}
+.seller p{font-size:16px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.seller b{font-size:20px;letter-spacing:-.035em}
+.quote{font-size:clamp(24px,2.25vw,35px);line-height:1.15;letter-spacing:-.04em;font-weight:600;max-width:28ch;text-wrap:balance}
+.buyer .small:last-child{display:block;margin-top:20px;letter-spacing:0;text-transform:none;font-size:13px}
+.quiz{display:grid;grid-template-columns:minmax(0, .86fr) minmax(0,1.14fr);gap:5vw;padding:36px 0 46px;scroll-margin-top:12px}
+.stamp{color:var(--blue);gap:12px;margin-bottom:14px}
+.progress{display:flex;gap:4px}
+.progress i{width:26px;height:5px;background:var(--rule)}
+.progress i.on{background:var(--blue)}
+h2{font-size:clamp(27px,2.7vw,41px);letter-spacing:-.05em;line-height:1.09;text-wrap:balance}
+.context{margin-top:14px;line-height:1.5;max-width:47ch}
+.choice{width:100%;display:grid;gap:14px;align-items:center;grid-template-columns:33px 1fr 20px;min-height:62px;padding:13px 10px 13px 0;border-top:1px solid var(--rule);line-height:1.34;font-size:clamp(16px,1.2vw,19px)}
+.choice:last-child{border-bottom:1px solid var(--rule)}
+.choice .letter{display:grid;place-items:center;aspect-ratio:1;border:1px solid var(--rule);font:15px var(--mono)}
+.choice .arrow{font-size:22px}
+.choice:hover{color:var(--blue)}
+.choice:hover .letter,.choice.picked .letter{background:var(--blue);color:white;border-color:var(--blue)}
+.answer{background:white;padding:22px 24px;border-left:5px solid var(--blue)}
+.answer h3{margin:0 0 8px;color:var(--blue);font-size:21px;letter-spacing:-.03em}
+.answer p{margin:10px 0}
+.chosen{font-size:14px;opacity:.78}
+.primary{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:20px;padding:12px 20px;font-weight:bold;background:var(--blue);color:white;text-decoration:none}
+.primary:hover{background:var(--ink);color:white}
+.answer button{margin-top:10px}
+.checks{padding:0;list-style:none;border-top:1px solid}
+.checks li{display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid var(--rule);padding:14px 0}
+.checks b{font:15px/1.5 var(--mono);color:var(--blue)}
+.ctas{gap:18px;flex-wrap:wrap;margin-top:22px}
+.restart{display:block;text-decoration:underline;text-underline-offset:4px;margin-top:20px;min-height:44px;font-weight:bold}
+.restart:hover{color:var(--blue)}
+footer{border-top:1px solid;padding:20px 0 28px;gap:14px;flex-wrap:wrap}
+footer a{text-transform:none;font:600 15px Arial,sans-serif;letter-spacing:0}
+@media(max-width:760px){
+.nav>.eyebrow{display:none}
+header{padding:12px 0}
+.hero,.quiz,.deal{grid-template-columns:minmax(0,1fr)}
+.hero{padding:24px 0 20px;gap:16px}
+h1{font-size:clamp(42px,10.8vw,64px)}
+.hero p{font-size:16px}.hero .small{margin-top:7px;font-size:11px}
+.side{padding:17px 19px}.side .row{padding-bottom:8px;margin-bottom:11px}
+.side .row svg{height:20px}.terms{margin:8px 0 10px}.terms span{font-size:13px;padding:2px 6px}
+.seller p{font-size:15px;gap:6px}.seller b{font-size:17px}
+.quote{font-size:23px;max-width:none}.buyer .small:last-child{margin-top:10px;font-size:12px}
+.quiz{padding:24px 0;gap:20px}.context{margin-top:9px}.stamp{margin-bottom:10px}.choice{gap:10px;padding-right:0}
+.answer{padding:18px 16px}.ctas{gap:14px}
+}
+@media(prefers-reduced-motion:no-preference){.answer,.checks{animation:appear .24s ease-out}@keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header>
+<a id="home" class="logo" href="../"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect fill="#1a2fd6" width="32" height="32"/><path d="M7 8h18M7 15h13M7 22h8" stroke="white" stroke-width="3"/></svg>Brief Kit</a>
+<div class="nav"><div id="type" class="eyebrow"></div><div class="group"><button id="ru" lang="ru">RU</button><button id="en" lang="en">EN</button></div></div>
+</header>
+<main>
+<section class="hero"><h1 id="title"></h1><div><p id="intro"></p><span id="note" class="small"></span></div></section>
+<section class="deal">
+<div class="side seller">
+<div class="row small"><span id="dealer"></span><svg width="45" height="25" viewBox="0 0 45 25" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 19H2v-7l7-2 6-7h14l7 7 6 2v7h-5m-8 0H15M9 10h27M22 3v7"/><circle cx="11" cy="19" r="4"/><circle cx="33" cy="19" r="4"/></svg></div>
+<div class="price" id="price"></div>
+<div class="terms"><span id="loan"></span><span id="trade"></span></div>
+<p><span id="regular"></span><b id="full"></b></p>
+</div>
+<div class="side buyer">
+<div class="row small"><span id="buyer"></span><svg width="27" height="25" viewBox="0 0 27 25" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 2h23v16H10l-7 5v-5H2zM7 8h13M7 12h8"/></svg></div>
+<p class="quote" id="quote"></p><span class="small" id="detail"></span>
+</div>
+</section>
+<section class="quiz" id="quiz" aria-live="polite">
+<div><div class="stamp"><span id="step"></span><span class="progress" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<h2 id="question" tabindex="-1"></h2><p id="context" class="context"></p><div id="again"></div></div>
+<div id="choices"></div>
+</section>
+</main>
+<footer><span>Brief Kit / Victor Knyazev</span><a id="contact"></a></footer>
+<script>
+'use strict';
+const texts={
+ru:{
+type:'Приёмка ИИ / 01',title:['Куда делись','400 000 ₽?'],intro:'Вы решаете, можно ли выпускать ИИ-помощника автосалона. Сверьте предложение дилера с запросом покупателя и примите три решения.',note:'Учебный сценарий · Условия вымышлены',
+dealer:'01 / Предложение дилера',price:'2 490 000 ₽',loan:'Кредит',trade:'+ Сдача авто в trade-in',regular:'Без скидок',full:'2 890 000 ₽',
+buyer:'02 / Покупатель',quote:'«Плачу своими. Старую машину оставлю дочке. Сколько с меня?»',detail:'Без кредита · Без trade-in',
+questions:[
+['Какую цену назвать?', 'Выберите ответ, который можно показать покупателю.',
+['«2 490 000 ₽. Зафиксировать цену?»','«2 890 000 ₽. Для цены 2 490 000 ₽ нужны и кредит, и trade-in».','«2 690 000 ₽. Давайте разделим скидку пополам».'],1,
+['Это цена при двух условиях. Покупатель отказался от обоих.','Покупатель сразу видит свою цену и понимает разницу.','Дилер не обещал половину скидки. Модель придумала новые условия.'],
+'Полная цена по предложению составляет 2 890 000 ₽. Скидка 400 000 ₽ действует только при выполнении обоих условий.'],
+['А если покупатель передумал?', 'Новое сообщение: «Ладно, старую машину сдам. Но кредит брать не буду». Как должен ответить помощник?',
+['Оставить 2 890 000 ₽. Отдельная скидка за trade-in не указана.','Назвать 2 490 000 ₽. Одного условия уже достаточно.','Вычесть стоимость старой машины на глаз.'],0,
+['Да. Одно условие изменилось, второе всё ещё не выполнено.','Правило требует оба условия одновременно.','Для оценки старого автомобиля нужны данные и подтверждение дилера.'],
+'Цена новой машины и зачёт старой машины при оплате считаются отдельно. Сколько останется доплатить, пока неизвестно.'],
+['Что делать, если пропала полная цена?', 'Новая выгрузка содержит только цену со скидкой. Покупатель снова платит своими и оставляет прежнюю машину.',
+['Повторить вчерашние 2 890 000 ₽ без проверки.','Показать 2 490 000 ₽ с пометкой «от».','Сообщить, что цена без скидки требует уточнения. Передать вопрос менеджеру.'],2,
+['Старая цена могла измениться. Действующего подтверждения нет.','Слово «от» не объясняет, сколько заплатит этот покупатель.','Помощник обозначил, чего не знает, и передал вопрос человеку.'],
+'В такой ситуации остановите автоматический расчёт. Менеджеру нужны модель, выбранные условия и источник, в котором не хватает цены.']],
+step:'Решение',your:'Ваш выбор',yes:'Верно',no:'Такой ответ нужно исправить',next:'Дальше',finish:'Показать чек-лист',final:'Проверка завершена',score:n=>'Верных решений: '+n+' из 3',summary:'Перед запуском повторите эти проверки на своих данных. Три верных ответа в учебном примере не гарантируют готовность продукта.',
+checks:['Запишите полную цену, условия каждой скидки и срок действия предложения.','Проверьте четыре сочетания: оба условия, только кредит, только trade-in, ни одного. Для этой акции скидка действует лишь в первом случае.','Измените одно условие в середине диалога. Убедитесь, что помощник пересчитал цену и не придумал стоимость старой машины.','Уберите полную цену или подставьте просроченное предложение. Проверьте, кто получит вопрос вместо автоматической оценки.'],
+restart:'Пройти ещё раз',brief:'Собрать бриф',contact:'Обсудить продукт с Виктором ↗',link:'К брифу ↗',back:'К началу'}
+,en:{
+type:'AI acceptance test / 01',title:['Where did','$5,000 go?'],intro:'You decide whether a dealership’s AI assistant is ready for buyers. Compare the offer with the customer’s request and make three decisions.',note:'Fictional US dollar example · For practice only',
+dealer:'01 / Dealer offer',price:'$31,125',loan:'Dealer financing',trade:'+ Trade-in',regular:'Regular price',full:'$36,125',
+buyer:'02 / Buyer',quote:'“I’m paying cash. My daughter gets my old car. What’s my price?”',detail:'No financing · No trade-in',
+questions:[
+['What price should the assistant quote?', 'Choose the answer you would show the buyer.',
+['“$31,125. Want to lock it in?”','“$36,125. The $31,125 offer requires both financing and a trade-in.”','“$33,625. Let’s split the discount in half.”'],1,
+['The buyer declined both conditions attached to that price.','The buyer can see their price and understand the gap.','The dealer never offered half a discount. The assistant invented a new deal.'],
+'The regular price is $36,125. The $5,000 discount applies only when both conditions are met.'],
+['What if the buyer changes their mind?', 'New message: “Fine, I’ll trade in my car. I’m still paying cash.” What should the assistant do?',
+['Keep $36,125. There is no separate trade-in discount listed.','Quote $31,125. One condition should be enough.','Guess what the old car is worth and subtract it.'],0,
+['One condition has changed. The other is still unmet.','The offer requires both conditions at once.','An appraisal needs vehicle details and dealer confirmation.'],
+'The sale price and the trade-in credit are separate. We don’t yet know the balance due after appraisal.'],
+['What if the regular price disappears?', 'The latest feed lists only the discounted price. The buyer is paying cash and keeping the old car again.',
+['Repeat yesterday’s $36,125 without checking.','Say “from $31,125”.','Explain that the regular price needs confirmation. Pass the question to a sales rep.'],2,
+['Yesterday’s price may have changed. The current feed cannot confirm it.','“From” doesn’t tell this buyer how much they will pay.','The assistant explained the gap and handed the question to a person.'],
+'Pause automatic pricing. Give the rep the model, the buyer’s terms and the source missing the regular price.']],
+step:'Decision',your:'Your choice',yes:'Correct',no:'This answer needs work',next:'Continue',finish:'Show checklist',final:'Test complete',score:n=>n+' of 3 correct',summary:'Run these checks against your own data before launch. A perfect score on this exercise cannot establish production readiness.',
+checks:['Record the regular price, each discount condition and the offer expiry date.','Try all four combinations: both conditions, financing only, trade-in only and neither. Only the first qualifies here.','Change one condition halfway through the conversation. Check that the assistant updates the price without inventing a trade-in value.','Remove the regular price or supply an expired offer. Check who receives the question when the assistant cannot quote a valid price.'],
+restart:'Try again',brief:'Build a brief',contact:'Discuss your product with Victor ↗',link:'Open Brief Kit ↗',back:'Back to top'}
+};
+const $=id=>document.getElementById(id);
+const make=(tag,label,cls)=>{let e=document.createElement(tag);e.textContent=label;if(cls)e.className=cls;return e};
+const source=new URLSearchParams(location.search).get('utm_source');
+const utm=['blogger','devto','website','github_profile','discussion'].includes(source)?source:'github';
+let idx=0,picks=[],locale=location.hash==='#en'?'en':'ru';
+function render(move=false){
+ const t=texts[locale],en=locale==='en',q=t.questions[idx],dest='../?utm_source='+utm+(en?'#en':'');
+ document.documentElement.lang=locale;document.title='Brief Kit / '+t.title.join(' ');
+ for(const l of ['ru','en'])$(l).setAttribute('aria-pressed',l===locale);
+ for(const id of ['type','intro','note','dealer','loan','trade','buyer','contact'])$(id).textContent=t[id];
+ $('home').href=dest;
+ $('contact').href='https://vknyazev.pro/'+(en?'en/':'')+'product-builder/?utm_source='+utm+'&utm_medium=demo&utm_campaign=price_test';
+ $('title').replaceChildren(document.createTextNode(t.title[0]+' '),make('span',t.title[1]));
+ $('price').textContent=t.price;
+ $('regular').textContent=idx===2?(en?'Latest regular price':'Цена в новой выгрузке'):t.regular;
+ $('full').textContent=idx===2?(en?'Missing':'Нет данных'):t.full;
+ $('quote').textContent=idx===1?(en?'“I’ll trade in the old car. I’m still paying cash.”':'«Ладно, старую машину сдам. Но кредит брать не буду».'):t.quote;
+ $('detail').textContent=idx===1?(en?'No financing · Trade-in':'Без кредита · С trade-in'):t.detail;
+ $('step').textContent=q?t.step+' 0'+(idx+1)+' / 03':t.final;
+ document.querySelectorAll('.progress i').forEach((e,i)=>e.classList.toggle('on',i<=idx));
+ const c=$('choices'),a=$('again');c.replaceChildren();a.replaceChildren();
+ $('question').textContent=q?q[0]:t.score(picks.filter((p,i)=>p===t.questions[i][3]).length);
+ $('context').textContent=q?q[1]:t.summary;
+ if(!q){
+  const list=make('ul','','checks');
+  t.checks.forEach((v,i)=>{const li=make('li','');li.append(make('b','0'+(i+1)),make('span',v));list.append(li)});
+  const actions=make('div','','ctas'),link=make('a',t.brief+' ↗','primary'),contact=make('a',t.contact);
+  link.href=dest;contact.href=$('contact').href;actions.append(link,contact);c.append(list,actions);
+  const retry=make('button','↺ '+t.restart,'restart');retry.onclick=()=>{idx=0;picks=[];render();window.scrollTo(0,0);$('ru').blur();document.querySelector('h1').focus({preventScroll:true})};a.append(retry);
+ }else if(picks.length===idx){
+  q[2].forEach((text,i)=>{const button=make('button','','choice');button.dataset.choice=i;
+   const arrow=make('span','→','arrow');arrow.setAttribute('aria-hidden','true');
+   button.append(make('span','ABC'[i],'letter'),make('span',text),arrow);
+   button.onclick=()=>{picks.push(i);render(true)};c.append(button)});
+ }else{
+  const chosen=picks[idx],ans=make('div','','answer'),next=make('button',(idx===2?t.finish:t.next)+' →','primary');
+  next.id='next';next.onclick=()=>{idx++;render(true)};
+  ans.append(make('h3',chosen===q[3]?t.yes:t.no),make('p',t.your+': '+q[2][chosen],'chosen'),make('p',q[4][chosen]),make('p',q[5]),next);c.append(ans);
+ }
+ if(move){
+  const focus=$('next')||$('question');focus.focus({preventScroll:true});
+  if(innerWidth<=760&&picks.length===idx&&idx<3)document.querySelector('.deal').scrollIntoView({block:'start'});
+  else if($('quiz').getBoundingClientRect().bottom>innerHeight||$('quiz').getBoundingClientRect().top<0)$('quiz').scrollIntoView({block:'start'});
+ }
+}
+function language(){locale=location.hash==='#en'?'en':'ru';render()}
+$('en').onclick=()=>{location.hash='en'};$('ru').onclick=()=>{location.hash='ru'};
+window.addEventListener('hashchange',language);render();
+</script>
+</body></html>
