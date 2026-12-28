@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline' file:; font-src 'self' data: file:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Соберите бриф на AI MVP прямо в браузере. Два примера, предпросмотр и экспорт Markdown. No account or network required.">
 <title>AI Brief Kit | Бриф на AI MVP | Victor Knyazev</title>
 <meta name="author" content="Victor Knyazev">
@@ -13,10 +13,12 @@
 <meta property="og:description" content="Draft an AI product brief and export Markdown. Two worked examples, eight decisions, no signup. English and Russian.">
 <meta property="og:image" content="https://knyazewictor-dev.github.io/ai-brief-kit/preview.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHN0eWxlPgogICAgZyB7IHRyYW5zZm9ybS1vcmlnaW46IDE2cHggMTZweDsgYW5pbWF0aW9uOiBzcGluIDQuMXMgY3ViaWMtYmV6aWVyKC43LDAsLjIsMSkgaW5maW5pdGU7IH0KICAgIEBrZXlmcmFtZXMgc3BpbiB7IDAlIHsgdHJhbnNmb3JtOiByb3RhdGUoMCk7IH0gMjIlLCAxMDAlIHsgdHJhbnNmb3JtOiByb3RhdGUoMzYwZGVnKTsgfSB9CiAgICBAbWVkaWEgKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246IHJlZHVjZSkgeyBnIHsgYW5pbWF0aW9uOiBub25lOyB9IH0KICA8L3N0eWxlPgogIDxyZWN0IHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0iIzFhMmZkNiIvPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzZWZlNiIgc3Ryb2tlLXdpZHRoPSIyLjYiPgogICAgPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTEiLz4KICAgIDxwYXRoIGQ9Ik0xOS42OCAxMi4zMkE1LjIgNS4yIDAgMSAwIDE5LjY4IDE5LjY4Ii8+CiAgPC9nPgo8L3N2Zz4K">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{--ink:#0d0d0d;--blue:#1a2fd6;--paper:#f3efe6;--line:#0d0d0d38;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+:root{--ink:#0d0d0d;--blue:#1a2fd6;--paper:#f3efe6;--line:#0d0d0d38;--display:'Unbounded',Arial,sans-serif;--mono:'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 Arial,Helvetica,sans-serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 Onest,Arial,sans-serif}
 button,textarea,input{font:inherit;color:inherit;border:0;border-radius:0;background:none}
 button,a{cursor:pointer;touch-action:manipulation}
 button{min-height:44px;font-weight:600;padding:10px 16px}
@@ -26,38 +28,39 @@ a{color:inherit;text-underline-offset:4px}
 svg{display:block;flex:none}
 header,footer,.between,.actions,.brand,.meta,.heading{display:flex;align-items:center;gap:14px}
 header,footer,.between{justify-content:space-between}
-header,footer{margin:0 auto;width:min(92%,1450px);padding:19px 0}
-header{border-bottom:1px solid}
-.brand{font-size:23px;font-weight:750;letter-spacing:-.06em;gap:9px}
+header,footer{margin:0 auto;width:min(92%,1600px);padding:19px 0}
+header{padding:18px 0}
+.brand{font:650 22px/1 var(--display);letter-spacing:-.06em;gap:12px}
 .meta,.tag,.sectionNo,small,.doc label,.doc h3,.kicker{font:12px/1.45 var(--mono);letter-spacing:.035em;text-transform:uppercase}
 .meta{margin-left:auto}
 .meta:before{content:'';width:8px;height:8px;background:var(--blue)}
-.lang{display:flex;border:1px solid;margin-left:12px}
+#demo{font-weight:550;font-size:15px;text-decoration:none;padding:9px 0;margin-left:20px}
+.lang{display:flex;margin-left:16px;border-left:1px solid var(--line);padding-left:14px}
 .lang button{min-width:44px;min-height:38px;padding:8px;font:14px var(--mono)}
-.lang button[aria-pressed=true]{color:white;background:var(--ink)}
-main{width:min(92%,1450px);margin:auto}
-.hero{padding:42px 0 32px;display:grid;grid-template-columns:1.04fr 1fr;gap:5vw;align-items:end}
+.lang button[aria-pressed=true]{color:white;background:var(--blue)}
+main{width:min(92%,1600px);margin:auto}
+.hero{background:var(--blue);color:var(--paper);box-shadow:0 0 0 100vmax var(--blue);clip-path:inset(0 -100vmax);margin-bottom:clamp(26px,3vw,54px);padding:clamp(42px,5vw,86px) 0;display:grid;grid-template-columns:1.04fr 1fr;gap:4vw;align-items:end}
 h1,h2,h3,p{margin:0}
-h1{font-size:clamp(50px,6.45vw,102px);line-height:.96;letter-spacing:-.075em;font-weight:700}
-h1 span{display:block;color:var(--blue)}
-.intro{max-width:37em;font-size:clamp(17px,1.35vw,22px);line-height:1.38;letter-spacing:-.02em}
+h1{font:700 min(7.1vw,132px)/.95 var(--display);letter-spacing:-.048em;text-transform:uppercase}
+h1 span{display:block;color:white}
+.intro{max-width:37em;font-size:clamp(18px,1.56vw,26px);line-height:1.38;letter-spacing:-.02em}
 .samples{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.samples button{border:1px solid var(--line);font-size:14px}
-.samples button:hover{border-color:var(--blue)}
-.samples button[aria-pressed=true]{background:var(--ink);color:white}
-.workspace{display:grid;grid-template-columns:1.04fr 1fr;gap:5vw;align-items:start;padding-bottom:58px}
+.samples button{border:1px solid #ffffff85;font-size:15px;padding-inline:14px;transition:background .18s,color .18s}.samples button:focus-visible{outline-color:white}
+.samples button:hover{border-color:white;color:var(--ink);background:white}
+.samples button[aria-pressed=true]{background:var(--paper);border-color:var(--paper);color:var(--blue)}
+.workspace{display:grid;grid-template-columns:1.04fr 1fr;gap:4vw;align-items:start;padding-bottom:58px}
 .editor,.preview{min-width:0}
 .heading{justify-content:space-between;padding:15px 0;border-top:2px solid var(--ink)}
-.heading h2{font-size:20px;letter-spacing:-.045em}
+.heading h2{font:550 clamp(19px,1.66vw,28px)/1.2 var(--display);letter-spacing:-.045em}
 #progress{color:var(--blue);white-space:nowrap;font:14px var(--mono)}
 #bars{display:flex;gap:4px;margin-bottom:12px}
 #bars span{flex:1;height:4px;background:var(--line)}
 #bars .done{background:var(--blue)}
 .field{display:grid;grid-template-columns:35px minmax(0,1fr);row-gap:5px;padding:18px 0;border-bottom:1px solid var(--line)}
-.field label{font-size:19px;font-weight:bold;letter-spacing:-.025em;line-height:1.25}
+.field label{font-size:21px;font-weight:600;letter-spacing:-.035em;line-height:1.25}
 .sectionNo{padding-top:4px;color:var(--blue)}
-.hint,.privacy{grid-column:2;font-size:14px;line-height:1.42;opacity:.76}
-.field textarea,.field input{grid-column:2;display:block;width:100%;margin-top:7px;background:#ffffffa8;padding:12px 14px;line-height:1.45;border:1px solid var(--line);resize:vertical;min-height:48px}
+.hint,.privacy{grid-column:2;font-size:15px;line-height:1.42;opacity:.78}
+.field textarea,.field input{grid-column:2;display:block;width:100%;margin-top:7px;background:white;padding:12px 14px;line-height:1.45;border:1px solid var(--line);resize:vertical;min-height:48px}
 .field textarea{min-height:98px}
 .field textarea:focus,.field input:focus{background:white;border-color:var(--blue);outline:1px solid var(--blue);outline-offset:0}
 ::placeholder{color:#0d0d0d94;opacity:1}
@@ -66,15 +69,15 @@ h1 span{display:block;color:var(--blue)}
 .preview{position:sticky;top:14px}
 .actions{gap:0;display:grid;grid-template-columns:1fr 1.15fr}
 .actions button{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:white;font-size:15px;min-height:60px}
-.actions button:last-child{background:var(--blue)}
+.actions button:last-child{background:var(--blue)}.actions button:last-child:after{content:"↓";font-size:22px;line-height:1}.actions button:hover:after{transform:translateY(3px)}.actions button:after{transition:transform .2s}.field:focus-within label{color:var(--blue)}.field:focus-within .sectionNo{font-weight:700}.field:focus-within{border-bottom-color:var(--blue)}
 .actions button:hover{filter:brightness(1.25);text-decoration:underline;text-underline-offset:4px}
 .actions button:focus-visible{outline-offset:-5px;outline-color:white}
-.doc{background:white;border:1px solid var(--line);overflow:auto;max-height:calc(100svh - 216px);min-height:340px;padding:clamp(22px,3vw,54px);overflow-wrap:anywhere;scrollbar-color:var(--blue) white}
+.doc{background:white;border-top:4px solid var(--blue);overflow:auto;max-height:calc(100svh - 216px);min-height:340px;padding:clamp(22px,3vw,54px);overflow-wrap:anywhere;scrollbar-color:var(--blue) white}
 .doc .kicker{color:var(--blue);display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid;padding-bottom:14px}
-.doc h2{font-size:clamp(29px,3vw,50px);letter-spacing:-.055em;line-height:1.05;margin:26px 0 32px}
+.doc h2{font:550 clamp(24px,2.25vw,40px)/1.12 var(--display);letter-spacing:-.045em;margin:26px 0 32px}
 .doc h3{color:var(--blue);margin:24px 0 5px}
 .doc p{white-space:pre-wrap;line-height:1.5}
-.doc .empty{color:#0d0d0d80;font-style:italic}
+.doc .empty{color:#0d0d0d99}.doc h3{display:flex;align-items:center;gap:12px}.doc h3:after{content:"";flex:1;height:1px;background:var(--line)}
 .doc pre{white-space:pre-wrap;margin:0;font:14px/1.6 var(--mono)}
 #mode{font:13px var(--mono);padding:0 8px;min-height:32px;border:1px solid var(--line)}
 #mode[aria-pressed=true]{background:var(--ink);color:white}
@@ -85,22 +88,27 @@ footer a{font-size:15px;font-weight:bold}
 #mobile{display:none}
 @media(max-width:850px){
 .hero,.workspace{grid-template-columns:minmax(0,1fr);gap:22px}
-.hero{padding:29px 0 24px}h1{font-size:clamp(46px,10.5vw,76px)}h1 span{display:inline}
+.hero{padding:29px 0 24px}h1{font-size:min(14vw,92px)}h1 span{display:block}header{gap:8px;padding:13px 0}.brand{gap:7px}.brand img{width:32px;height:32px}#demo{margin-left:auto;font-size:13px}.lang{margin-left:2px;padding-left:4px}.lang button{min-width:37px;padding:7px;text-align:center}.hero{margin-bottom:0}.hero .intro{font-size:17px}
 .meta{display:none}.samples{margin-top:17px;gap:6px}.samples button{padding:8px 11px}
 .field{grid-template-columns:29px minmax(0,1fr)}
 .preview{position:static}.doc{max-height:68svh;min-height:240px}
 #mobile{display:flex;position:sticky;top:0;z-index:2;background:var(--paper);border-block:1px solid;padding:4px 0;justify-content:space-between}
 #mobile button{padding:8px 4px;font-size:14px;color:var(--blue)}
 #editor,#preview{scroll-margin-top:60px}.actions button{font-size:14px;padding:9px 5px;gap:6px}
-.heading{border-top:0}.workspace{padding-bottom:32px}.brand{font-size:21px}
+.heading{border-top:0}.workspace{padding-bottom:32px}.brand{font-size:17px}
 }
+@media(max-width:410px){
+header{gap:5px}.brand{font-size:15px}.brand img{width:28px;height:28px}.lang{border:0;margin:0;padding:0}.lang button{min-width:31px;padding:5px;font-size:12px}#demo{font-size:12px}.samples button{font-size:13px;padding:8px}.field label{font-size:19px}
+}
+@media(min-width:851px) and (max-width:1080px){.samples button{font-size:14px;padding-inline:9px}.doc{padding:24px}.heading h2{font-size:18px}}
+@media(prefers-reduced-motion:no-preference){.hero h1{animation:rise .52s cubic-bezier(.2,.8,.2,1)}@keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}}
 @media print{body{background:white}.editor,.hero,header,.heading,.actions,#mobile,.toast,footer{display:none!important}.workspace{display:block}.preview{position:static}.doc{max-height:none;overflow:visible;border:none;padding:0}.doc h3{break-after:avoid}}
 </style>
 </head>
 <body>
 <header>
-<div class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" fill="#1a2fd6"/><path d="M7 8h18M7 15h13M7 22h8" stroke="white" stroke-width="3"/></svg>Brief Kit</div>
-<span id="local" class="meta"></span>
+<div class="brand"><img width="40" height="40" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHN0eWxlPgogICAgZyB7IHRyYW5zZm9ybS1vcmlnaW46IDE2cHggMTZweDsgYW5pbWF0aW9uOiBzcGluIDQuMXMgY3ViaWMtYmV6aWVyKC43LDAsLjIsMSkgaW5maW5pdGU7IH0KICAgIEBrZXlmcmFtZXMgc3BpbiB7IDAlIHsgdHJhbnNmb3JtOiByb3RhdGUoMCk7IH0gMjIlLCAxMDAlIHsgdHJhbnNmb3JtOiByb3RhdGUoMzYwZGVnKTsgfSB9CiAgICBAbWVkaWEgKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246IHJlZHVjZSkgeyBnIHsgYW5pbWF0aW9uOiBub25lOyB9IH0KICA8L3N0eWxlPgogIDxyZWN0IHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0iIzFhMmZkNiIvPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzZWZlNiIgc3Ryb2tlLXdpZHRoPSIyLjYiPgogICAgPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTEiLz4KICAgIDxwYXRoIGQ9Ik0xOS42OCAxMi4zMkE1LjIgNS4yIDAgMSAwIDE5LjY4IDE5LjY4Ii8+CiAgPC9nPgo8L3N2Zz4K">Brief Kit</div>
+<span id="local" class="meta"></span><a id="demo" href="demo/" target="_blank" rel="noopener noreferrer"></a>
 <div class="lang"><button lang="ru" id="ru">RU</button><button lang="en" id="en">EN</button></div>
 </header>
 <main>
@@ -112,18 +120,18 @@ footer a{font-size:15px;font-weight:bold}
 <section class="preview" id="preview"><div class="heading"><h2 id="previewTitle"></h2><button id="mode" aria-pressed="false">Markdown</button></div>
 <article class="doc" id="doc" tabindex="0"></article>
 <div class="actions">
-<button id="copy"><svg aria-hidden="true" width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="6" width="11" height="13"/><path d="M3 14H1V1h11v2"/></svg><span></span></button>
-<button id="save"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 1v12m-5-5 5 5 5-5M2 14v4h16v-4"/></svg><span></span></button>
+<button id="copy"><span></span></button>
+<button id="save"><span></span></button>
 </div></section>
 </div>
 </main>
-<footer><small>© Victor Knyazev · v1.0</small><a id="tests" href="https://github.com/knyazewictor-dev/ai-brief-kit#test-the-first-release" target="_blank" rel="noopener noreferrer"></a><a id="guide" rel="noopener noreferrer" target="_blank"></a></footer>
+<footer><small>© Victor Knyazev · v2.0</small><a id="tests" href="https://github.com/knyazewictor-dev/ai-brief-kit#test-the-first-release" target="_blank" rel="noopener noreferrer"></a><a id="guide" rel="noopener noreferrer" target="_blank"></a></footer>
 <div role="status" id="toast" class="toast"></div>
 <script>
 'use strict';
 const copy = {
 ru:{
-hero:'Бриф на ', local:'Работает офлайн', intro:'Что поручить ИИ, что оставить человеку и как понять, что продукт пора запускать? Заполните бриф или разберите готовый пример.',
+hero:'Бриф на ', local:'Локально', intro:'Опишите первую версию продукта. Решите, что поручить ИИ и как проверить результат. Скачайте готовое задание в Markdown.',
 samples:['Мой бриф','Автодилер','Застройщик'],edit:'Задача',preview:'Предпросмотр',progress:'заполнено',empty:'Нужно уточнить',title:'Проект без названия',reset:'Вернуть пример',clear:'Очистить бриф',confirm:'Заменить введённый текст? Отменить это действие нельзя.',privacy:'Черновики живут только в этой вкладке до перезагрузки. Перед закрытием скачайте файл. Не вставляйте имена клиентов, телефоны и ключи доступа.',copy:'Копировать',save:'Скачать .md',copied:'Markdown скопирован',saved:'Файл подготовлен',manual:'Выделил Markdown. Нажмите Ctrl+C или ⌘C.',guide:'Как я собираю продукты с ИИ ↗',sample:'Учебный пример',draft:'Черновик',open:'Открытые вопросы',ready:'Все поля заполнены. Проверьте критерии с владельцем процесса.',review:'Проверить с командой',check:'Кто отвечает за запуск и как отключить автоматизацию?',check2:'Какие данные разрешены для теста и кто проверит результат?',
 fields:[
 ['Название продукта','Коротко назовите результат.','Например, проверка акций дилера'],
@@ -139,7 +147,7 @@ examples:[
 ['Подготовка к показу дома','Координатор читает заметки о звонках. Иногда человек просит показать дом, но день показа так и остаётся открытым.','Из списка обезличенных заметок выделить просьбы о показе без согласованной даты. Вернуть номер записи и цитату.','ИИ определяет намерение. Код сверяет наличие даты. Не назначать встречу и не писать покупателю.','Для теста подготовить вымышленные диалоги без имён, адресов и контактов. Не подключать записи реальных звонков.','Координатор читает цитату и решает, стоит ли перезванивать. Неоднозначные случаи проверяет руководитель.','«Посмотрим дом на выходных?» попадает на проверку. «Уже посмотрели» исключается. Запись с подтверждённой датой не должна появиться повторно.','Сначала один посёлок и параллельная ручная проверка. Если потерялась договорённость, координатор возвращается к журналу звонков.']]
 },
 en:{
-hero:'Brief your ',local:'Works offline',intro:'What should AI do? Who makes the final call? Define a first release you can test, or explore a worked example.',
+hero:'Your ',local:'Local only',intro:'Define your MVP, decide what AI can do and set a test for launch. Download a Markdown brief to share with your team.',
 samples:['My brief','Car dealer','Home builder'],edit:'Project',preview:'Preview',progress:'complete',empty:'To clarify',title:'Untitled project',reset:'Restore example',clear:'Clear brief',confirm:'Replace the current text? This cannot be undone.',privacy:'Drafts stay in this tab until you reload it. Download before closing. Leave out client names, phone numbers and access keys.',copy:'Copy',save:'Download .md',copied:'Markdown copied',saved:'File prepared',manual:'Markdown selected. Press Ctrl+C or ⌘C.',guide:'How I build products with AI ↗',sample:'Worked example',draft:'Draft',open:'Open questions',ready:'All fields are filled. Review the criteria with the process owner.',review:'Team review',check:'Who owns the launch and how can they switch the automation off?',check2:'Which inputs are allowed for testing and who reviews the output?',
 fields:[
 ['Product name','Give the outcome a short name.','For example, dealership offer checker'],
@@ -188,12 +196,16 @@ function render(){
 }
 function build(){
  const t=copy[lang];document.documentElement.lang=lang;
- $('hero').replaceChildren(document.createTextNode(t.hero),el('span','AI MVP'));
+ $('hero').replaceChildren(document.createTextNode(t.hero),el('span',lang==='en'?'AI brief':'AI MVP'));
  ['local','intro','privacy','guide'].forEach(id=>$(id).textContent=t[id]);
  $('tests').textContent=lang==='en'?'Acceptance tests ↗':'Тесты приёмки ↗';
  const source=new URLSearchParams(location.search).get('utm_source');
- const originTag=['devto','blogger'].includes(source)?source:'github';
- $('guide').href='https://vknyazev.pro/'+(lang==='en'?'en/':'')+'product-builder/?utm_source='+originTag+'&utm_medium=brief_kit&utm_campaign=product_builder';
+ const originTag=['blogger','devto','website','github_profile','discussion'].includes(source)?source:'github';
+ $('tests').href='qa/?utm_source='+originTag+(lang==='en'?'#en':'');
+ $('demo').href='demo/'+(originTag==='github'?'':'?utm_source='+originTag)+(lang==='en'?'#en':'');
+ $('demo').textContent=lang==='en'?'Try the AI test ↗':'Проверить ИИ ↗';
+ document.title=lang==='en'?'Brief Kit | AI MVP brief | Victor Knyazev':'Brief Kit | Бриф на AI MVP | Виктор Князев';
+ $('guide').href='https://vknyazev.pro/'+(lang==='en'?'en/':'')+'product-builder/?utm_source='+originTag+'&utm_medium=brief_kit&utm_campaign=product_builder#build';
  $('editorTitle').textContent=t.edit;$('previewTitle').textContent=t.preview;$('toEditor').textContent='↑ '+t.edit;$('toPreview').textContent=t.preview+' ↓';
  $('copy').querySelector('span').textContent=t.copy;$('save').querySelector('span').textContent=t.save;
  $('clear').textContent=tab?t.reset:t.clear;

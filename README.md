@@ -8,9 +8,15 @@
 
 A dealer asks for an AI assistant. Can it promise a reservation? What if the car sold five minutes ago? Set the rules before the first demo.
 
-Choose **Car dealer** or **Home builder** to see a worked example. Switch to **My brief** to write your own. Export Markdown before closing or reloading. The app keeps drafts in memory and sends no form data to a server. To run offline, download [index.html](index.html) and open it in your browser.
+Choose **Car dealer** or **Home builder** to see a worked example. Switch to **My brief** to write your own. Export Markdown before closing or reloading. The app keeps drafts in memory and sends no form data to a server. To run offline, download the [release bundle](https://github.com/knyazewictor-dev/ai-brief-kit/releases/tag/v2.0.0), extract it and open index.html.
 
 ![AI Brief Kit, editor and preview](preview.png)
+
+## Review an assistant
+
+[Run a review in English](https://knyazewictor-dev.github.io/ai-brief-kit/qa/#en) · [Проверить помощника и скачать отчёт](https://knyazewictor-dev.github.io/ai-brief-kit/qa/)
+
+Try six checks for a dealership or a home builder. Save your findings before leaving. A critical failure blocks approval.
 
 ## Test the first release
 
@@ -21,7 +27,7 @@ Choose **Car dealer** or **Home builder** to see a worked example. Switch to **M
 
 ## Как пользоваться
 
-Выберите пример для дилера или застройщика. Откройте свой бриф, опишите задачу и границы полномочий ИИ. Скачайте Markdown до перезагрузки страницы. Черновик хранится в памяти вкладки. Для работы без интернета достаточно скачать index.html.
+Выберите пример для дилера или застройщика. Откройте свой бриф, опишите задачу и границы полномочий ИИ. Скачайте Markdown до перезагрузки страницы. Черновик хранится в памяти вкладки. Для работы без интернета распакуйте архив релиза и откройте index.html.
 
 Нашли сценарий, на котором ломается демо? Добавьте его в Issues. Используйте вымышленные данные.
 

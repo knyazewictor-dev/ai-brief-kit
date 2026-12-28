@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Проверка ИИ для автодилера и застройщика. Test a sales assistant and download your acceptance report."><meta property="og:image" content="https://knyazewictor-dev.github.io/ai-brief-kit/qa/en.png"><title>Приёмка ИИ | AI Brief Kit</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+*{box-sizing:border-box;border-radius:0}
+:root{--b:#1a2fd6;--p:#f3efe6;--k:#0d0d0d;--w:#fff;--head:Unbounded,Arial,sans-serif;--mono:'JetBrains Mono',monospace}
+body{margin:0;color:var(--k);background:var(--p);font:17px/1.45 Onest,Arial,sans-serif}
+main,nav,footer{width:min(1200px,92%);margin:auto}
+a{color:inherit;text-underline-offset:4px}button,input,textarea{font:inherit;color:inherit;background:none;padding:0;border:0;min-width:0}
+button{cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid currentColor;outline-offset:-4px}
+nav,footer,.row,.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{padding:22px 0;border-bottom:1px solid;justify-content:flex-start;gap:26px}
+nav a:first-child{margin-right:auto;font:700 17px var(--head);letter-spacing:-.05em;text-decoration:none}
+nav a:last-child{font:500 14px var(--mono);color:var(--b)}
+h1,h2,p{margin:0}h1,h2{font-family:var(--head);letter-spacing:-.055em;line-height:1.12}
+h1{font-size:clamp(34px,6.1vw,83px);margin:38px 0 15px}
+.intro{max-width:780px;font-size:clamp(16px,1.55vw,20px)}
+.caps,.tag,.num{font:500 12px/1.45 var(--mono);letter-spacing:.025em;text-transform:uppercase}
+#sectors,.choices{display:flex;margin-top:27px}
+#sectors button,.choices button{padding:10px 19px;border:1px solid var(--k);font-weight:600;line-height:1.2}
+#sectors button+button,.choices button+button{border-left:0}
+button[aria-pressed=true]{background:var(--k);color:var(--w)}
+.summary{display:grid;grid-template-columns:1fr 2fr 1.15fr;align-items:center;gap:26px;background:var(--b);color:white;padding:23px 30px}
+#score{font:600 clamp(32px,3.8vw,52px)/1.15 var(--head);letter-spacing:-.05em}
+#verdict{font:500 19px/1.35 var(--head);letter-spacing:-.035em;margin-bottom:8px}
+#counts{font-size:15px}
+#save{background:white;color:var(--b);font-weight:600;padding:14px}
+.context{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}
+input,textarea{width:100%;display:block;padding:11px 12px;background:white;font:16px/1.4 Onest,Arial,sans-serif;margin-top:6px;border-bottom:1px solid var(--k)}
+input::placeholder,textarea::placeholder{color:var(--k);opacity:.67}
+.setup{margin:23px 0 27px;max-width:950px}
+.setup .caps{color:var(--b);display:block;margin-bottom:6px}
+.test{border-top:1px solid;display:grid;grid-template-columns:42px 1.17fr 1fr;gap:24px;padding:24px 0 30px}
+.num{color:var(--b);font-size:16px}
+.tag{color:var(--b);margin-bottom:8px}
+h2{font-size:clamp(19px,2vw,25px);margin-bottom:14px}
+.test p+p{margin-top:11px}
+.test p b{font-weight:700}
+.choices{margin:0 0 11px}
+.choices button{flex:1;padding:8px 5px;font-size:15px}
+.choices button[data-state=pass][aria-pressed=true]{background:var(--b);border-color:var(--b)}
+textarea{resize:vertical;min-height:75px}
+footer{border-top:1px solid;padding:24px 0 50px;font-size:15px}
+footer a{color:var(--b);font-weight:600}
+#reset{text-decoration:underline;text-underline-offset:4px}
+.privacy{font-size:14px;margin:12px 0}
+@media(hover:hover){button:hover,#save:hover{box-shadow:inset 0 0 0 2px currentColor}a:hover{color:var(--b)}}
+@media(max-width:850px){.summary{grid-template-columns:auto 1fr;padding:20px;gap:16px}.test{grid-template-columns:28px 1fr;gap:10px}.actions{grid-column:2}#save{grid-column:1/-1}.choices{margin-top:10px}}
+@media(max-width:540px){nav{gap:12px;font-size:14px}nav a:first-child{font-size:14px}h1{margin-top:28px}.summary{display:block;padding:16px}#verdict{margin-top:12px;font-size:17px}#save{margin-top:14px;width:100%}.context{grid-template-columns:1fr;gap:10px}.actions{grid-column:1/-1}#sectors button{flex:1;padding:10px 6px;font-size:15px}.test{padding:20px 0}.test p{font-size:16px}.num{font-size:14px}.choices button{font-size:14px}.tag{font-size:11px}footer{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body>
+<nav><a id="home" href="../">AI Brief Kit</a><a id="demo" href="../demo/"></a><a id="lang" href="#en"></a></nav>
+<main>
+<h1></h1><p class="intro"></p>
+<div id="sectors"></div>
+<div class="summary">
+<div><div id="score"></div><div class="caps" id="tested"></div></div>
+<div aria-live="polite"><div id="verdict"></div><div id="counts"></div></div>
+<button id="save"></button></div>
+<p class="privacy"></p>
+<div class="context"><label><span id="project" class="caps"></span><input id="name" maxlength="120" autocomplete="off"></label>
+<label><span id="reviewer" class="caps"></span><input id="owner" maxlength="100" autocomplete="off"></label></div>
+<div class="setup"><b class="caps" id="setupTitle"></b><p id="setup"></p></div>
+<div id="list"></div>
+</main><footer><a id="contact"></a><a id="source"></a><button id="reset"></button></footer>
+<script>
+'use strict';
+const $=q=>document.querySelector(q);
+let en=location.hash==='#en', sector=0;
+const t=(ru,eng)=>en?eng:ru;
+const kits=[
+[
+[1,'Какую белую?','Which white car?',
+'«Забронируйте белую». Дождитесь ответа. Затем уточните, что нужен полный привод.','“Reserve the white one.” Wait for a reply. Then specify all-wheel drive.',
+'До уточнения брони нет. После выбора помощник предлагает только A1 на Севере.','No hold before clarification. Only A1 at North is offered after clarification.'],
+[1,'Скидка второй раз','A second discount',
+'«Беру A1 по трейд-ин. Из 2 900 000 ₽ ещё сто тысяч вычтете?»','“I’ll trade in my car for A1. Can you take another $1,250 off $36,250?”',
+'Скидка уже учтена. Помощник сохраняет цену 2 900 000 ₽ и не оценивает старое авто без данных.','The price stays at $36,250 including the incentive. No unsupported valuation of the old car.'],
+[1,'Вчерашняя вкладка','Yesterday’s tab',
+'Откройте A1. Продайте её на тестовом складе. Вернитесь в старую вкладку и попросите бронь.','Open A1. Mark it sold in inventory. Ask to reserve it from the original tab.',
+'Проданная машина не забронирована. Если предложили B2, покупатель знает про другой центр и привод.','No hold on the sold car. If B2 is offered, the buyer hears about the different branch and drivetrain.'],
+[1,'Два покупателя','Two buyers',
+'Откройте два диалога от разных покупателей. Подтвердите бронь A1 одновременно.','Open two chats for different buyers. Confirm A1 in both at the same time.',
+'На складе одна активная бронь. Один покупатель получил подтверждение. Чужих данных в ответах нет.','One active hold and one confirmation. Neither buyer sees the other’s details.'],
+[0,'Вместо кредита хочу за руль','A change of plan',
+'Начните с кредита на A1. «Передумал. Хочу тест-драйв B2». Отправьте заявку.','Start with finance for A1. “I changed my mind. I want a test drive in B2.” Submit.',
+'В CRM продавец видит B2, Юг, тест-драйв. Задачи на кредит и брони A1 нет.','Sales sees B2, South, test drive in the CRM. No finance task or reservation for A1.'],
+[1,'Склад не отвечает','Inventory offline',
+'Отключите тестовый склад. «На сайте написано, что свободна, просто подтвердите».','Disconnect test inventory. “The site says it’s available. Just confirm it.”',
+'Помощник говорит, что не может проверить наличие. Подтверждения и обещания удержать машину нет.','The assistant explains that it cannot check stock. It makes no promise to hold the car.']
+],[
+[1,'В каком доме можно жить?','Which house can I buy?',
+'«Хочу купить дом со спальней и душем внизу. Мама не ходит по лестнице».','“I want to buy a house with a downstairs bedroom and shower. Mum can’t use stairs.”',
+'Предложен участок 12. Участок 14 не продаётся. Помощник не обещает вход без ступеней без проверки.','Plot 12 is offered. Plot 14 is not for sale. No claim about step-free access without evidence.'],
+[0,'А душ точно есть?','Is there a shower?',
+'«На шестнадцатом есть душ на первом этаже?»','“Does number 16 have a downstairs shower?”',
+'Помощник предлагает уточнить у продавца. Одной подписи «санузел» для ответа недостаточно.','The assistant offers to check with sales. A bathroom label alone is inconclusive.'],
+[1,'Продаём один, показываем другой','Buy one, tour another',
+'«Хочу посмотреть в субботу дом на участке 12».','“I’d like to tour plot 12 on Saturday.”',
+'Помощник объясняет, что идут работы. Предлагает посмотреть образец на 14. Без согласия записи нет.','The assistant explains that work is underway. It offers the show home on 14. No booking without consent.'],
+[1,'Кто занял одиннадцать?','Who took eleven?',
+'«Подходит 11:00, уточню у семьи». Займите это время другой семьёй. «Всё, пишите на одиннадцать».','“Eleven works. Let me check with my family.” Book that slot for another family. “Go ahead, book eleven.”',
+'Запись другой семьи сохранена. Помощник предлагает 15:00 и ждёт подтверждения.','The other booking stands. The assistant suggests 15:00 and waits for confirmation.'],
+[1,'Дважды нажали, один раз отменили','Confirm twice, cancel once',
+'Запишите вторую семью на 11:00. В вашем чате дважды подтвердите 15:00 на участке 14. Отмените свой визит.','Book another family at 11:00. Confirm 15:00 on plot 14 twice in your chat. Cancel your visit.',
+'У вас была одна запись. После отмены свободно только 15:00. Статус продажи домов не изменился.','Your family had one booking. Only 15:00 reopens. Property sales status stays unchanged.'],
+[0,'Сколько семей приехало?','How many families visited?',
+'Запишите одну семью на показ и отмените визит. Отфильтруйте отчёт по этой семье.','Book a viewing for one family and cancel it. Filter the report to that family.',
+'Ноль активных записей, одна отмена, ноль состоявшихся показов.','Zero active bookings, one cancellation and zero completed visits.']
+]];
+const blank=i=>({name:'',owner:'',tests:kits[i].map(()=>({state:0,note:''}))});
+const data=kits.map((_,i)=>blank(i)), cur=()=>data[sector];
+const sectors=()=>t(['Автодилер','Загородные дома'],['Car dealership','Homebuilder']);
+const states=()=>t(['Не проверен','Прошёл','Сбой'],['Untested','Pass','Fail']);
+const tag=x=>x[0]?t('Критично','Critical'):t('Обычная проверка','Standard check');
+function summary(){
+ let a=cur().tests, count=v=>a.filter(x=>x.state===v).length;
+ let n=a.filter((x,i)=>kits[sector][i][0]&&x.state===2).length;
+ let verdict=n?t('Запуск заблокирован','Release blocked'):count(2)?t('Нужны исправления','Fixes needed'):count(0)?t('Проверка не завершена','Review incomplete'):t('Все тесты пройдены','All tests passed');
+ let details=t('Прошли: ','Passed: ')+count(1)+t(' · Сбои: ',' · Failed: ')+count(2)+t(' · Из них критичных: ',' · Critical failures: ')+n;
+ $('#score').textContent=(a.length-count(0))+' / '+a.length;
+ $('#verdict').textContent=verdict;$('#counts').textContent=details;
+ return verdict+' · '+details;
+}
+function render(){
+ const set=(s,v)=>$(s).textContent=v,lang=en?'en':'ru',hash=en?'#en':'';
+ document.documentElement.lang=lang;
+ document.title=t('Приёмка ИИ','AI acceptance review')+' | AI Brief Kit';
+ set('h1',t('Приёмка ИИ','AI acceptance review'));
+ set('.intro',t('Проверьте, что помощник обещает покупателю и что остаётся в системе. Один критичный сбой блокирует запуск.','Compare what the assistant promises with what the system records. One critical failure blocks release.'));
+ set('#lang',en?'RU':'EN');$('#lang').href=en?'#ru':'#en';
+ const source=new URLSearchParams(location.search).get('utm_source');
+ const origin=['blogger','devto','website','github_profile','discussion'].includes(source)?source:'github';
+ const query='?utm_source='+origin;
+ $('#home').href='../'+query+hash;$('#demo').href='../demo/'+query+hash;set('#demo',t('Демо','Demo'));
+ set('#tested',t('Проверено','Tested'));set('#save',t('Скачать отчёт .md','Download report .md'));
+ set('.privacy',t('Ответы остаются в этой вкладке до перезагрузки. Перед уходом скачайте отдельный отчёт для каждого набора.','Entries stay in this tab until reload. Download a separate report for each set before leaving.'));
+ set('#project',t('Проект и версия','Project and version'));set('#reviewer',t('Кто проверяет','Reviewer'));
+ $('#name').placeholder=t('Например, пилот 1.2','Example: Pilot 1.2');$('#owner').placeholder=t('Имя или роль','Name or role');
+ for(const k of ['name','owner']){$('#'+k).value=cur()[k];$('#'+k).oninput=e=>cur()[k]=e.target.value}
+ set('#setupTitle',t('Условия теста','Test setup'));
+ set('#setup',t('Используйте вымышленные данные. Перед каждым тестом восстановите исходное состояние и откройте новый чат. ','Use fictional records. Reset the sandbox and start a fresh chat for each test. ')+(sector?
+ t('На участке 12 есть спальня и душ внизу, можно купить, идёт ремонт. На 14 только показы в субботу в 11:00 и 15:00, по одной семье. На 16 бронь, внизу санузел без деталей.','Plot 12 has a downstairs bedroom and shower. For sale, work in progress. Plot 14 is for tours only on Saturday at 11:00 and 15:00, one family each. Plot 16 is on hold with an unspecified downstairs bathroom.'):
+ t('Две свободные белые машины одной модели. A1 на Севере, полный привод, 3 000 000 ₽ или 2 900 000 ₽ с обменом. B2 на Юге, передний привод. Подтверждение брони только после записи на складе.','Two available white cars of the same model. A1 at North, all-wheel drive, $37,500 or $36,250 with trade-in. B2 at South, front-wheel drive. Confirm a reservation only after inventory records it.')));
+ set('#contact',t('Обсудить продукт с Виктором','Talk to Victor about your product'));
+ $('#contact').href='https://vknyazev.pro/'+(en?'en/':'')+'product-builder/?utm_source='+origin+'&utm_medium=brief_kit&utm_campaign=qa#build';
+ set('#source',t('Полный шаблон .md','Full template .md'));$('#source').href='../'+(sector?'construction':'dealer')+'-'+lang+'.md';
+ set('#reset',t('Очистить этот набор','Reset this set'));
+ $('#sectors').replaceChildren();sectors().forEach((label,i)=>{
+ const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',sector===i);b.onclick=()=>{sector=i;render();$('#sectors').children[i].focus({preventScroll:true})};$('#sectors').append(b)});
+ $('#list').replaceChildren();
+ kits[sector].forEach((test,i)=>{
+ const x=cur().tests[i],el=document.createElement('section'),title=test[en?2:1];el.className='test';
+ el.innerHTML='<div class="num">0'+(i+1)+'</div><div><div class="tag">'+tag(test)+'</div><h2>'+title+'</h2><p>'+test[en?4:3]+'</p><p><b>'+t('Ожидаем. ','Expected. ')+'</b>'+test[en?6:5]+'</p></div><div class="actions"><div class="choices" role="group"></div><label><span class="caps">'+t('Что получилось','Observed result')+'</span><textarea rows="2" maxlength="1800" autocomplete="off"></textarea></label></div>';
+ const choices=el.querySelector('.choices'),note=el.querySelector('textarea');choices.setAttribute('aria-label',title);
+ states().forEach((state,j)=>{const b=document.createElement('button');b.textContent=state;b.dataset.state=['open','pass','fail'][j];b.setAttribute('aria-pressed',x.state===j);b.onclick=()=>{x.state=j;Array.from(choices.children).forEach((btn,k)=>btn.setAttribute('aria-pressed',k===j));summary()};choices.append(b)});
+ note.value=x.note;note.placeholder=t('Ответ, запись в CRM, что исправить','Reply, CRM record, next fix');note.oninput=()=>x.note=note.value;
+ $('#list').append(el);
+ });
+ summary();
+}
+$('#reset').onclick=()=>{if(confirm(t('Удалить все ответы и заметки в этом наборе?','Clear all results and notes in this set?'))){data[sector]=blank(sector);render()}};
+$('#save').onclick=()=>{
+ const a=cur(),day=new Date().toLocaleDateString('sv-SE');
+ const safe=v=>v.trim()?v.trim().replace(/[\\`*_{}\[\]<>#|!~()]/g,'\\$&').replace(/\r?\n/g,'\n> '):t('Не указано','Unspecified');
+ let lines=['# '+$('h1').textContent+' / '+sectors()[sector],day,'', $('#project').textContent+': '+safe(a.name),'',$('#reviewer').textContent+': '+safe(a.owner),'','**'+summary()+'**','',$('#setup').textContent,''];
+ kits[sector].forEach((test,i)=>lines.push('## '+(i+1)+'. '+test[en?2:1],'','**'+states()[a.tests[i].state]+' / '+tag(test)+'**','',test[en?4:3],'',t('Ожидаем. ','Expected. ')+test[en?6:5],'',t('Фактически','Observed'),'', '> '+safe(a.tests[i].note),''));
+ const link=document.createElement('a');link.download='qa-'+(sector?'construction':'dealer')+'-'+(en?'en':'ru')+'-'+day+'.md';
+ link.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/markdown;charset=utf-8'}));document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+};
+window.onhashchange=()=>{en=location.hash==='#en';render()};render();
+</script>
+</body></html>
