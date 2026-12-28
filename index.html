@@ -191,11 +191,13 @@ function build(){
  $('hero').replaceChildren(document.createTextNode(t.hero),el('span','AI MVP'));
  ['local','intro','privacy','guide'].forEach(id=>$(id).textContent=t[id]);
  $('tests').textContent=lang==='en'?'Acceptance tests ↗':'Тесты приёмки ↗';
- $('guide').href='https://vknyazev.pro/'+(lang==='en'?'en/':'')+'product-builder/?utm_source=github&utm_medium=brief_kit&utm_campaign=product_builder';
+ const source=new URLSearchParams(location.search).get('utm_source');
+ const originTag=['devto','blogger'].includes(source)?source:'github';
+ $('guide').href='https://vknyazev.pro/'+(lang==='en'?'en/':'')+'product-builder/?utm_source='+originTag+'&utm_medium=brief_kit&utm_campaign=product_builder';
  $('editorTitle').textContent=t.edit;$('previewTitle').textContent=t.preview;$('toEditor').textContent='↑ '+t.edit;$('toPreview').textContent=t.preview+' ↓';
  $('copy').querySelector('span').textContent=t.copy;$('save').querySelector('span').textContent=t.save;
  $('clear').textContent=tab?t.reset:t.clear;
- for(const l of ['ru','en']){$(l).setAttribute('aria-pressed',l===lang);$(l).onclick=()=>{lang=l;build()}}
+ for(const l of ['ru','en']){$(l).setAttribute('aria-pressed',l===lang);$(l).onclick=()=>{lang=l;location.hash=l;build()}}
  $('samples').replaceChildren(...t.samples.map((label,i)=>{const b=el('button',label);b.setAttribute('aria-pressed',i===tab);b.onclick=()=>{tab=i;build();$('samples').children[i].focus({preventScroll:true})};return b}));
  $('fields').replaceChildren(...t.fields.map(([label,hint,placeholder],i)=>{
   const div=el('div','','field'),lab=el('label',label),help=el('p',hint,'hint'),f=document.createElement(i?'textarea':'input');
@@ -216,6 +218,10 @@ $('save').onclick=()=>{
  const name=clean(values()[0]).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').slice(0,65).replace(/^-+|-+$/g,'');
  link.download='ai-mvp-'+(name||'brief')+'-'+lang+'.md';link.href=URL.createObjectURL(blob);document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000);notify(copy[lang].saved)
 };
+window.addEventListener('hashchange',()=>{
+ const next=location.hash==='#en'?'en':location.hash==='#ru'||!location.hash?'ru':lang;
+ if(next!==lang){lang=next;build()}
+});
 build();
 </script>
 </body></html>
