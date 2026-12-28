@@ -1,0 +1,8 @@
+Fictional estimate 1
+
+| Item | Quantity | Unit cost | Total |
+|---|---|---|---|
+| Deck boards | 24 m² | $100 | $2,400 |
+| Installation | 24 m² | $50 | $1,200 |
+| Delivery | 1 trip | $200 | $200 |
+| Total | | | $3,800 |

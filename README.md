@@ -18,6 +18,10 @@ Choose **Car dealer** or **Home builder** to see a worked example. Switch to **M
 
 Try six checks for a dealership or a home builder. Save your findings before leaving. A critical failure blocks approval.
 
+## A five-minute exercise
+
+[Compare two contractor quotes](estimate/en.md) · [Проверить две сметы с ИИ](estimate/ru.md)
+
 ## Test the first release
 
 | Scenario | English | Русский |

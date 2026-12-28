@@ -1,0 +1,8 @@
+Fictional estimate 2
+
+| Item | Quantity | Unit cost | Total |
+|---|---|---|---|
+| Light finish boards | 20 m² | $110 | $2,200 |
+| Laying the boards | 20 m² | $50 | $1,000 |
+| Delivery | 1 trip | $200 | $200 |
+| Total | | | $3,400 |
