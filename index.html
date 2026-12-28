@@ -1,0 +1,215 @@
+<!doctype html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Соберите бриф на AI MVP прямо в браузере. Два примера, предпросмотр и экспорт Markdown. No account or network required.">
+<title>Brief Kit / AI MVP</title>
+<style>
+:root{--ink:#0d0d0d;--blue:#1a2fd6;--paper:#f3efe6;--line:#0d0d0d38;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 Arial,Helvetica,sans-serif}
+button,textarea,input{font:inherit;color:inherit;border:0;border-radius:0;background:none}
+button,a{cursor:pointer;touch-action:manipulation}
+button{min-height:44px;font-weight:600;padding:10px 16px}
+button:hover,a:hover{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+a{color:inherit;text-underline-offset:4px}
+svg{display:block;flex:none}
+header,footer,.between,.actions,.brand,.meta,.heading{display:flex;align-items:center;gap:14px}
+header,footer,.between{justify-content:space-between}
+header,footer{margin:0 auto;width:min(92%,1450px);padding:19px 0}
+header{border-bottom:1px solid}
+.brand{font-size:23px;font-weight:750;letter-spacing:-.06em;gap:9px}
+.meta,.tag,.sectionNo,small,.doc label,.doc h3,.kicker{font:12px/1.45 var(--mono);letter-spacing:.035em;text-transform:uppercase}
+.meta{margin-left:auto}
+.meta:before{content:'';width:8px;height:8px;background:var(--blue)}
+.lang{display:flex;border:1px solid;margin-left:12px}
+.lang button{min-width:44px;min-height:38px;padding:8px;font:14px var(--mono)}
+.lang button[aria-pressed=true]{color:white;background:var(--ink)}
+main{width:min(92%,1450px);margin:auto}
+.hero{padding:42px 0 32px;display:grid;grid-template-columns:1.04fr 1fr;gap:5vw;align-items:end}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(50px,6.45vw,102px);line-height:.96;letter-spacing:-.075em;font-weight:700}
+h1 span{display:block;color:var(--blue)}
+.intro{max-width:37em;font-size:clamp(17px,1.35vw,22px);line-height:1.38;letter-spacing:-.02em}
+.samples{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.samples button{border:1px solid var(--line);font-size:14px}
+.samples button:hover{border-color:var(--blue)}
+.samples button[aria-pressed=true]{background:var(--ink);color:white}
+.workspace{display:grid;grid-template-columns:1.04fr 1fr;gap:5vw;align-items:start;padding-bottom:58px}
+.editor,.preview{min-width:0}
+.heading{justify-content:space-between;padding:15px 0;border-top:2px solid var(--ink)}
+.heading h2{font-size:20px;letter-spacing:-.045em}
+#progress{color:var(--blue);white-space:nowrap;font:14px var(--mono)}
+#bars{display:flex;gap:4px;margin-bottom:12px}
+#bars span{flex:1;height:4px;background:var(--line)}
+#bars .done{background:var(--blue)}
+.field{display:grid;grid-template-columns:35px minmax(0,1fr);row-gap:5px;padding:18px 0;border-bottom:1px solid var(--line)}
+.field label{font-size:19px;font-weight:bold;letter-spacing:-.025em;line-height:1.25}
+.sectionNo{padding-top:4px;color:var(--blue)}
+.hint,.privacy{grid-column:2;font-size:14px;line-height:1.42;opacity:.76}
+.field textarea,.field input{grid-column:2;display:block;width:100%;margin-top:7px;background:#ffffffa8;padding:12px 14px;line-height:1.45;border:1px solid var(--line);resize:vertical;min-height:48px}
+.field textarea{min-height:98px}
+.field textarea:focus,.field input:focus{background:white;border-color:var(--blue);outline:1px solid var(--blue);outline-offset:0}
+::placeholder{color:#0d0d0d94;opacity:1}
+.clear{padding:0;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.privacy{margin:18px 0;max-width:48em}
+.preview{position:sticky;top:14px}
+.actions{gap:0;display:grid;grid-template-columns:1fr 1.15fr}
+.actions button{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:white;font-size:15px;min-height:60px}
+.actions button:last-child{background:var(--blue)}
+.actions button:hover{filter:brightness(1.25);text-decoration:underline;text-underline-offset:4px}
+.actions button:focus-visible{outline-offset:-5px;outline-color:white}
+.doc{background:white;border:1px solid var(--line);overflow:auto;max-height:calc(100svh - 216px);min-height:340px;padding:clamp(22px,3vw,54px);overflow-wrap:anywhere;scrollbar-color:var(--blue) white}
+.doc .kicker{color:var(--blue);display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid;padding-bottom:14px}
+.doc h2{font-size:clamp(29px,3vw,50px);letter-spacing:-.055em;line-height:1.05;margin:26px 0 32px}
+.doc h3{color:var(--blue);margin:24px 0 5px}
+.doc p{white-space:pre-wrap;line-height:1.5}
+.doc .empty{color:#0d0d0d80;font-style:italic}
+.doc pre{white-space:pre-wrap;margin:0;font:14px/1.6 var(--mono)}
+#mode{font:13px var(--mono);padding:0 8px;min-height:32px;border:1px solid var(--line)}
+#mode[aria-pressed=true]{background:var(--ink);color:white}
+footer{border-top:1px solid;flex-wrap:wrap}
+footer a{font-size:15px;font-weight:bold}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:14px 22px;z-index:5;width:max-content;max-width:90%;pointer-events:none}
+.toast:empty{display:none}
+#mobile{display:none}
+@media(max-width:850px){
+.hero,.workspace{grid-template-columns:minmax(0,1fr);gap:22px}
+.hero{padding:29px 0 24px}h1{font-size:clamp(46px,10.5vw,76px)}h1 span{display:inline}
+.meta{display:none}.samples{margin-top:17px;gap:6px}.samples button{padding:8px 11px}
+.field{grid-template-columns:29px minmax(0,1fr)}
+.preview{position:static}.doc{max-height:68svh;min-height:240px}
+#mobile{display:flex;position:sticky;top:0;z-index:2;background:var(--paper);border-block:1px solid;padding:4px 0;justify-content:space-between}
+#mobile button{padding:8px 4px;font-size:14px;color:var(--blue)}
+#editor,#preview{scroll-margin-top:60px}.actions button{font-size:14px;padding:9px 5px;gap:6px}
+.heading{border-top:0}.workspace{padding-bottom:32px}.brand{font-size:21px}
+}
+@media print{body{background:white}.editor,.hero,header,.heading,.actions,#mobile,.toast,footer{display:none!important}.workspace{display:block}.preview{position:static}.doc{max-height:none;overflow:visible;border:none;padding:0}.doc h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" fill="#1a2fd6"/><path d="M7 8h18M7 15h13M7 22h8" stroke="white" stroke-width="3"/></svg>Brief Kit</div>
+<span id="local" class="meta"></span>
+<div class="lang"><button lang="ru" id="ru">RU</button><button lang="en" id="en">EN</button></div>
+</header>
+<main>
+<section class="hero"><h1 id="hero"></h1><div><p class="intro" id="intro"></p><div class="samples" id="samples"></div></div></section>
+<nav id="mobile"><button id="toEditor"></button><button id="toPreview"></button></nav>
+<div class="workspace">
+<section id="editor" class="editor"><div class="heading"><h2 id="editorTitle"></h2><span id="progress"></span></div><div id="bars" aria-hidden="true"></div>
+<div id="fields"></div><p class="privacy" id="privacy"></p><button class="clear" id="clear"></button></section>
+<section class="preview" id="preview"><div class="heading"><h2 id="previewTitle"></h2><button id="mode" aria-pressed="false">Markdown</button></div>
+<article class="doc" id="doc" tabindex="0"></article>
+<div class="actions">
+<button id="copy"><svg aria-hidden="true" width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="6" width="11" height="13"/><path d="M3 14H1V1h11v2"/></svg><span></span></button>
+<button id="save"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 1v12m-5-5 5 5 5-5M2 14v4h16v-4"/></svg><span></span></button>
+</div></section>
+</div>
+</main>
+<footer><small>© Victor Knyazev ·  v1.0</small><a id="guide" rel="noopener noreferrer" target="_blank"></a></footer>
+<div role="status" id="toast" class="toast"></div>
+<script>
+'use strict';
+const copy = {
+ru:{
+hero:'Бриф на ', local:'Работает офлайн', intro:'Что поручить ИИ, что оставить человеку и как понять, что продукт пора запускать? Заполните бриф или разберите готовый пример.',
+samples:['Мой бриф','Автодилер','Застройщик'],edit:'Задача',preview:'Предпросмотр',progress:'заполнено',empty:'Нужно уточнить',title:'Проект без названия',reset:'Вернуть пример',clear:'Очистить бриф',confirm:'Заменить введённый текст? Отменить это действие нельзя.',privacy:'Черновики живут только в этой вкладке до перезагрузки. Перед закрытием скачайте файл. Не вставляйте имена клиентов, телефоны и ключи доступа.',copy:'Копировать',save:'Скачать .md',copied:'Markdown скопирован',saved:'Файл подготовлен',manual:'Выделил Markdown. Нажмите Ctrl+C или ⌘C.',guide:'Как я собираю продукты с ИИ ↗',sample:'Учебный пример',draft:'Черновик',open:'Открытые вопросы',ready:'Все поля заполнены. Проверьте критерии с владельцем процесса.',review:'Проверить с командой',check:'Кто отвечает за запуск и как отключить автоматизацию?',check2:'Какие данные разрешены для теста и кто проверит результат?',
+fields:[
+['Название продукта','Коротко назовите результат.','Например, проверка акций дилера'],
+['Кто и где теряет время','Опишите одну ситуацию и её последствия.','Редактор открывает каждую акцию вручную…'],
+['Что должна сделать первая версия','Что человек отдаёт на входе и получает на выходе?','Загрузить таблицу и получить список спорных строк…'],
+['Границы работы ИИ','Что поручаем модели, что проверяем обычным кодом, чего делать нельзя?','ИИ находит фразу, код сверяет дату…'],
+['Данные и доступ','Какие данные можно использовать? Чем их заменить в тесте?','Только учебные примеры, без доступа к CRM…'],
+['Решение человека','Кому передаётся результат и что делать при сомнениях?','Редактор проверяет список перед публикацией…'],
+['Проверка результата','Задайте проверяемый пример. Что считается успешным исходом?','При пустой дате запросить уточнение…'],
+['Запуск и остановка','С чего начинаем, кто следит и как вернуться к прежнему процессу?','Один отдел, ответственный руководитель, ручной режим…']],
+examples:[
+['Проверка акций автодилера','Редактор каждое утро перечитывает карточки акций. Пустая дата может означать пропуск в данных или бессрочное предложение.','Загрузить таблицу с номером и текстом каждой акции. Получить список спорных карточек с цитатой и вопросом редактору.','ИИ извлекает точную цитату о сроке. Код сравнивает дату с днём проверки. Не изменять сайт и не придумывать даты.','Для прототипа используем вымышленные акции. Разрешено только чтение загруженной таблицы.','Редактор уточняет спорный срок у владельца акции и сам решает, снимать ли её.','Две карточки отличаются словом «Бессрочно». Первая остаётся без изменений, вторая без срока попадает на проверку. Число обработанных строк совпадает с исходным.','Начать с одного центра. Если пропала хотя бы одна строка, редактор прекращает импорт и проверяет исходную таблицу вручную.'],
+['Подготовка к показу дома','Координатор читает заметки о звонках. Иногда человек просит показать дом, но день показа так и остаётся открытым.','Из списка обезличенных заметок выделить просьбы о показе без согласованной даты. Вернуть номер записи и цитату.','ИИ определяет намерение. Код сверяет наличие даты. Не назначать встречу и не писать покупателю.','Для теста подготовить вымышленные диалоги без имён, адресов и контактов. Не подключать записи реальных звонков.','Координатор читает цитату и решает, стоит ли перезванивать. Неоднозначные случаи проверяет руководитель.','«Посмотрим дом на выходных?» попадает на проверку. «Уже посмотрели» исключается. Запись с подтверждённой датой не должна появиться повторно.','Сначала один посёлок и параллельная ручная проверка. Если потерялась договорённость, координатор возвращается к журналу звонков.']]
+},
+en:{
+hero:'Brief your ',local:'Works offline',intro:'What should AI do? Who makes the final call? Define a first release you can test, or explore a worked example.',
+samples:['My brief','Car dealer','Home builder'],edit:'Project',preview:'Preview',progress:'complete',empty:'To clarify',title:'Untitled project',reset:'Restore example',clear:'Clear brief',confirm:'Replace the current text? This cannot be undone.',privacy:'Drafts stay in this tab until you reload it. Download before closing. Leave out client names, phone numbers and access keys.',copy:'Copy',save:'Download .md',copied:'Markdown copied',saved:'File prepared',manual:'Markdown selected. Press Ctrl+C or ⌘C.',guide:'How I build products with AI ↗',sample:'Worked example',draft:'Draft',open:'Open questions',ready:'All fields are filled. Review the criteria with the process owner.',review:'Team review',check:'Who owns the launch and how can they switch the automation off?',check2:'Which inputs are allowed for testing and who reviews the output?',
+fields:[
+['Product name','Give the outcome a short name.','For example, dealership offer checker'],
+['Who loses time and where','Describe a specific situation and its consequences.','An editor opens every offer manually…'],
+['First release','What goes in and what does the user get back?','Upload a spreadsheet and get a list of flagged rows…'],
+['Limits for AI','What does the model handle? What should code do? What is out of bounds?','AI finds the wording, code checks the date…'],
+['Data and access','Which inputs are allowed? What will stand in for them during tests?','Fictional data only, no CRM access…'],
+['Human decision','Who receives the result and resolves uncertainty?','An editor checks the list before publishing…'],
+['Acceptance test','Describe an input and the outcome you expect.','Ask for clarification when a date is missing…'],
+['Rollout and fallback','Where will you start? Who monitors it and how will they revert?','One team, named owner, manual fallback…']],
+examples:[
+['Dealership offer checker','Every morning an editor reviews each offer. A blank date could mean a data entry error or an offer with no expiry.','Upload a spreadsheet of offer IDs and descriptions. Return flagged entries with a quote and a question for the editor.','AI quotes the expiry wording. Code compares the date with today. Never edit the website or invent a date.','Start with fictional offers. Allow read-only access to the uploaded sheet.','The editor checks disputed dates with the offer owner and decides whether to remove a listing.','Two cards differ only by the words “No expiry”. Leave the first alone and flag the second for a missing deadline. Match the processed row count to the input.','Pilot at one dealership. If a single row disappears, the editor stops the import and checks the source sheet manually.'],
+['Home viewing follow-up','A coordinator reads call notes. Sometimes a buyer asks to view a house but the call ends without a date.','Find requests for a viewing without a confirmed date in anonymised notes. Return each record ID and a quote.','AI detects intent. Code checks for an appointment date. Never book a visit or contact a buyer.','Use fictional dialogue with no names, addresses or contact details. Keep real call recordings out of the test.','The coordinator reads the quote and decides whether to call back. A supervisor reviews ambiguous cases.','Flag “Could we see the house this weekend?” Exclude “We already saw it.” Do not flag a confirmed visit again.','Pilot at one development alongside manual review. If the tool misses an agreement, the coordinator returns to the call log.']]
+}};
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
+let lang=location.hash==='#en'?'en':'ru',tab=0,raw=false,timer;
+const drafts=[Array(8).fill(''),null,null],examples={ru:copy.ru.examples.map(a=>a.slice()),en:copy.en.examples.map(a=>a.slice())};
+const values=()=>tab?examples[lang][tab-1]:drafts[0];
+const number=i=>String(i).padStart(2,'0');
+const clean=s=>s.trim().replace(/\r/g,'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'');
+const mdText=s=>s.replace(/([\\`*_{}\[\]<>#!|~])/g,'\\$1').replace(/^([+\-=])/gm,'\\$1').replace(/^(\d+)\./gm,'$1\\.').replace(/\n/g,'  \n');
+function markdown(){
+ const t=copy[lang],v=values().map(clean),lines=['# '+mdText(v[0]||t.title),'','AI MVP / '+(tab?t.sample:t.draft),''];
+ for(let i=1;i<v.length;i++)lines.push('## '+number(i)+' / '+t.fields[i][0],'',mdText(v[i]||t.empty),'');
+ const missing=t.fields.filter((_,i)=>!v[i]);
+ if(missing.length)lines.push('## '+t.open,'',...missing.map(f=>'- [ ] '+f[0]),'');
+ lines.push('## '+t.review,'','- [ ] '+t.check,'- [ ] '+t.check2,'');
+ return lines.join('\n');
+}
+function render(){
+ const t=copy[lang],v=values().map(clean),count=v.filter(Boolean).length,d=$('doc'),pos=d.scrollTop;
+ $('progress').textContent=count+' / 8 '+t.progress;
+ $('bars').replaceChildren(...v.map(x=>el('span','',x?'done':'')));
+ $('mode').setAttribute('aria-pressed',raw);
+ d.replaceChildren();
+ if(raw)d.append(el('pre',markdown()));
+ else {
+  const k=el('div','AI MVP','kicker');k.append(el('span',tab?t.sample:t.draft));
+  d.append(k,el('h2',v[0]||t.title));
+  for(let i=1;i<v.length;i++)d.append(el('h3',number(i)+' / '+t.fields[i][0]),el('p',v[i]||t.empty,v[i]?'':'empty'));
+  if(count<8)d.append(el('h3',t.open),el('p',t.fields.filter((_,i)=>!v[i]).map(f=>'□ '+f[0]).join('\n')));
+  d.append(el('h3',t.review),el('p','□ '+t.check+'\n□ '+t.check2));
+ }
+ d.scrollTop=pos;
+}
+function build(){
+ const t=copy[lang];document.documentElement.lang=lang;
+ $('hero').replaceChildren(document.createTextNode(t.hero),el('span','AI MVP'));
+ ['local','intro','privacy','guide'].forEach(id=>$(id).textContent=t[id]);
+ $('guide').href='https://vknyazev.pro/'+(lang==='en'?'en/':'')+'product-builder/?utm_source=github&utm_medium=brief_kit&utm_campaign=product_builder';
+ $('editorTitle').textContent=t.edit;$('previewTitle').textContent=t.preview;$('toEditor').textContent='↑ '+t.edit;$('toPreview').textContent=t.preview+' ↓';
+ $('copy').querySelector('span').textContent=t.copy;$('save').querySelector('span').textContent=t.save;
+ $('clear').textContent=tab?t.reset:t.clear;
+ for(const l of ['ru','en']){$(l).setAttribute('aria-pressed',l===lang);$(l).onclick=()=>{lang=l;build()}}
+ $('samples').replaceChildren(...t.samples.map((label,i)=>{const b=el('button',label);b.setAttribute('aria-pressed',i===tab);b.onclick=()=>{tab=i;build();$('samples').children[i].focus({preventScroll:true})};return b}));
+ $('fields').replaceChildren(...t.fields.map(([label,hint,placeholder],i)=>{
+  const div=el('div','','field'),lab=el('label',label),help=el('p',hint,'hint'),f=document.createElement(i?'textarea':'input');
+  lab.htmlFor=f.id='f'+i;help.id='h'+i;f.setAttribute('aria-describedby',help.id);f.placeholder=placeholder;f.value=values()[i];f.autocomplete='off';f.maxLength=i?5000:140;
+  if(i)f.rows=3;
+  f.oninput=()=>{values()[i]=f.value;render()};
+  div.append(el('span',number(i),'sectionNo'),lab,help,f);return div;
+ }));
+ render();$('doc').scrollTop=0;
+}
+function notify(text){clearTimeout(timer);$('toast').textContent=text;timer=setTimeout(()=>$('toast').textContent='',3200)}
+$('clear').onclick=()=>{if(!confirm(copy[lang].confirm))return;if(tab)examples[lang][tab-1]=copy[lang].examples[tab-1].slice();else drafts[0].fill('');build();$('f0').focus()};
+$('mode').onclick=()=>{raw=!raw;render();$('doc').scrollTop=0};
+$('toEditor').onclick=()=>$('editor').scrollIntoView();$('toPreview').onclick=()=>$('preview').scrollIntoView();
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(markdown());notify(copy[lang].copied)}catch{raw=true;render();const range=document.createRange();range.selectNodeContents($('doc').firstChild);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);notify(copy[lang].manual)}};
+$('save').onclick=()=>{
+ const link=document.createElement('a'),blob=new Blob([markdown()],{type:'text/markdown;charset=utf-8'});
+ const name=clean(values()[0]).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').slice(0,65).replace(/^-+|-+$/g,'');
+ link.download='ai-mvp-'+(name||'brief')+'-'+lang+'.md';link.href=URL.createObjectURL(blob);document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000);notify(copy[lang].saved)
+};
+build();
+</script>
+</body></html>
