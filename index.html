@@ -7,7 +7,12 @@
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Соберите бриф на AI MVP прямо в браузере. Два примера, предпросмотр и экспорт Markdown. No account or network required.">
-<title>Brief Kit / AI MVP</title>
+<title>AI Brief Kit | Бриф на AI MVP | Victor Knyazev</title>
+<meta name="author" content="Victor Knyazev">
+<meta property="og:title" content="AI Brief Kit · Victor Knyazev">
+<meta property="og:description" content="Draft an AI product brief and export Markdown. Two worked examples, eight decisions, no signup. English and Russian.">
+<meta property="og:image" content="https://knyazewictor-dev.github.io/ai-brief-kit/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--ink:#0d0d0d;--blue:#1a2fd6;--paper:#f3efe6;--line:#0d0d0d38;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 *{box-sizing:border-box}
@@ -112,7 +117,7 @@ footer a{font-size:15px;font-weight:bold}
 </div></section>
 </div>
 </main>
-<footer><small>© Victor Knyazev ·  v1.0</small><a id="guide" rel="noopener noreferrer" target="_blank"></a></footer>
+<footer><small>© Victor Knyazev · v1.0</small><a id="tests" href="https://github.com/knyazewictor-dev/ai-brief-kit#test-the-first-release" target="_blank" rel="noopener noreferrer"></a><a id="guide" rel="noopener noreferrer" target="_blank"></a></footer>
 <div role="status" id="toast" class="toast"></div>
 <script>
 'use strict';
@@ -185,6 +190,7 @@ function build(){
  const t=copy[lang];document.documentElement.lang=lang;
  $('hero').replaceChildren(document.createTextNode(t.hero),el('span','AI MVP'));
  ['local','intro','privacy','guide'].forEach(id=>$(id).textContent=t[id]);
+ $('tests').textContent=lang==='en'?'Acceptance tests ↗':'Тесты приёмки ↗';
  $('guide').href='https://vknyazev.pro/'+(lang==='en'?'en/':'')+'product-builder/?utm_source=github&utm_medium=brief_kit&utm_campaign=product_builder';
  $('editorTitle').textContent=t.edit;$('previewTitle').textContent=t.preview;$('toEditor').textContent='↑ '+t.edit;$('toPreview').textContent=t.preview+' ↓';
  $('copy').querySelector('span').textContent=t.copy;$('save').querySelector('span').textContent=t.save;
