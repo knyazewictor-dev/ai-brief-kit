@@ -12,6 +12,10 @@ Choose **Car dealer** or **Home builder** to see a worked example. Switch to **M
 
 ![AI Brief Kit, editor and preview](preview.png)
 
+## Сверка звонков, форм и выдач с CRM
+
+[Открыть рабочий лист для руководителя автосалона](https://knyazewictor-dev.github.io/ai-brief-kit/crm/). Введите шесть чисел за день. Лист покажет, какие расхождения стоит проверить. Без выгрузки базы и регистрации. Результат можно распечатать.
+
 ## Review an assistant
 
 [Run a review in English](https://knyazewictor-dev.github.io/ai-brief-kit/qa/#en) · [Проверить помощника и скачать отчёт](https://knyazewictor-dev.github.io/ai-brief-kit/qa/)
